@@ -2,61 +2,116 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>제출해도 안 깨지는 정부지원사업 문서 — 발견부터 제출까지</title>
-<meta name="description" content="공고 발견 → 품질 검증된 한글(HWPX) 제출본 작성 → 제출 직전 진단. 정부지원사업 컨설턴트·대행사를 위한 문서 자동화.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>지원사업 신청서, 한글 양식에서 안 깨지게 | kr-doc-publisher</title>
+<meta name="description" content="소상공인·스타트업·협동조합의 사업계획서와 지원사업 신청서를 한글(HWPX) 제출본으로 정리하고, 제출 직전 줄바꿈·페이지·양식 깨짐을 점검합니다. 현재 서비스 공개를 준비하고 있습니다.">
+<link rel="canonical" href="https://nori00000.github.io/kr-doc-publisher-landing/">
+<meta name="theme-color" content="#1f7a3d">
+<meta name="robots" content="index,follow">
+
+<!-- Open Graph / 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="kr-doc-publisher">
+<meta property="og:title" content="지원사업 신청서, 한글 양식에서 안 깨지게">
+<meta property="og:description" content="사업계획서·신청서를 HWPX 제출본으로 정리하고 제출 직전 자동 점검. 소상공인·스타트업·협동조합 출시 준비 중.">
+<meta property="og:url" content="https://nori00000.github.io/kr-doc-publisher-landing/">
+<!-- <meta property="og:image" content="https://nori00000.github.io/kr-doc-publisher-landing/og.png"> -->
+<!-- <meta property="og:image:alt" content="kr-doc-publisher — 지원사업 문서를 한글 제출본으로"> -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="지원사업 신청서, 한글 양식에서 안 깨지게">
+<meta name="twitter:description" content="사업계획서·신청서를 HWPX 제출본으로 정리하고 제출 직전 자동 점검.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f7a3d'/%3E%3Cpath d='M9 8h10l4 4v12H9z' fill='%23fff'/%3E%3Cpath d='M12 17l3 3 5-6' stroke='%231f7a3d' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
 <style>
   :root{
     --g:#1f7a3d; --g-dark:#13532a; --g-light:#eaf4ec; --ink:#1a1f1c; --mut:#5d6b62;
-    --line:#d6e2d9; --bg:#ffffff; --warn:#b23b2e; --ok:#1f7a3d;
+    --line:#d6e2d9; --bg:#ffffff; --warn:#b23b2e; --ok:#1f7a3d; --todo:#a15c00; --todo-bg:#fff7e8;
   }
-  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  *{box-sizing:border-box} html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
        color:var(--ink);line-height:1.65;background:var(--bg);-webkit-font-smoothing:antialiased}
   .wrap{max-width:980px;margin:0 auto;padding:0 20px}
   a{color:var(--g)}
   h1,h2,h3{line-height:1.3;letter-spacing:-0.01em;word-break:keep-all}
-  p,li{word-break:keep-all}
-  .btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;
-       padding:14px 26px;border-radius:10px;border:0;cursor:pointer;font-size:16px;transition:.15s}
+  p,li,dd,summary{word-break:keep-all;overflow-wrap:anywhere}
+  img{max-width:100%;height:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--g);color:#fff;
+       text-decoration:none;font-weight:700;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;font-size:16px;transition:.15s}
   .btn:hover{background:var(--g-dark)}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8cc79f;outline-offset:2px}
   .btn.ghost{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+  .btn.ghost:hover{background:var(--g-light)}
   .tag{display:inline-block;background:var(--g-light);color:var(--g-dark);font-weight:700;
        font-size:13px;padding:5px 12px;border-radius:999px}
 
+  .todo{border:1.5px dashed var(--todo);background:var(--todo-bg);color:var(--todo);border-radius:10px;
+        padding:10px 12px;font-size:13.5px;font-weight:600}
+  /* 표시광고 검토 표시: ?review=1 로 열면 해당 문구에 '확인 필요' 배지가 보임 */
+  body.review [data-verify]{outline:2px dashed var(--warn);outline-offset:2px;position:relative}
+  body.review [data-verify]::after{content:"확인 필요: " attr(data-verify);display:block;margin-top:4px;
+       font-size:12px;font-weight:700;color:#fff;background:var(--warn);padding:3px 8px;border-radius:6px;
+       text-decoration:none;white-space:normal;text-align:left;line-height:1.4}
+
   /* hero */
   header.hero{background:linear-gradient(160deg,#f4faf5,#eaf4ec);border-bottom:1px solid var(--line)}
-  .hero .wrap{padding:64px 20px 56px}
+  .hero .wrap{padding:60px 20px 52px}
   .hero h1{font-size:40px;margin:14px 0 16px}
   .hero h1 .hl{color:var(--g)}
-  .hero p.sub{font-size:19px;color:var(--mut);max-width:660px;margin:0 0 28px}
+  .hero p.sub{font-size:19px;color:var(--mut);max-width:680px;margin:0 0 26px}
+  .hero [data-variant]{display:none}
+  body[data-hero="a"] .hero [data-variant="a"],
+  body[data-hero="b"] .hero [data-variant="b"]{display:block}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .cta-note{color:var(--mut);font-size:14px}
+  .who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+  .who li{background:#fff;border:1px solid var(--line);color:var(--g-dark);font-weight:600;font-size:14px;
+          padding:5px 12px;border-radius:999px}
 
-  /* flow */
   section{padding:56px 0;border-bottom:1px solid var(--line)}
   section h2{font-size:28px;margin:0 0 8px;text-align:center}
-  section .lead{text-align:center;color:var(--mut);font-size:17px;margin:0 auto 36px;max-width:640px}
+  section .lead{text-align:center;color:var(--mut);font-size:17px;margin:0 auto 32px;max-width:640px}
+
+  /* pain */
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pain{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:20px}
+  .pain h3{font-size:17px;margin:0 0 6px}
+  .pain p{margin:0;color:var(--mut);font-size:15px}
+
+  /* flow */
   .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
   .flow .step{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
   .flow .step .ic{font-size:30px} .flow .step h3{font-size:17px;margin:10px 0 6px}
   .flow .step p{font-size:14px;color:var(--mut);margin:0}
   .flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--g);font-size:26px;font-weight:800}
 
-  /* problem */
+  /* compare */
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:22px 22px}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:22px}
   .card.bad{border-color:#f0d4cf;background:#fdf6f5}
   .card.good{border-color:#cfe7d6;background:#f4faf5}
   .card h3{margin:0 0 10px;font-size:18px}
   .card.bad h3{color:var(--warn)} .card.good h3{color:var(--ok)}
   .card ul{margin:0;padding-left:18px} .card li{margin:6px 0;color:#3a463e}
 
-  /* proof / benchmark */
+  /* preview / cases */
+  .previews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pv{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .pv .frame{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#f6f8f6 0 12px,#eef3ef 12px 24px);
+             display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--mut);font-size:14px}
+  .pv .body{padding:16px 18px 18px}
+  .pv h3{font-size:16px;margin:0 0 6px}
+  .pv p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+  .cases{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .case{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+  .case .meta{font-size:13px;color:var(--mut);margin-bottom:6px}
+
+  /* proof */
   .proof{background:var(--g-dark);color:#eaf4ec;border:0}
   .proof h2{color:#fff}.proof .lead{color:#bfe0c8}
-  table.bench{width:100%;max-width:620px;margin:0 auto;border-collapse:collapse;background:#fff;color:var(--ink);
-              border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:620px;margin:0 auto;border-radius:12px}
+  table.bench{width:100%;min-width:420px;border-collapse:collapse;background:#fff;color:var(--ink);
+              box-shadow:0 6px 24px rgba(0,0,0,.18)}
   table.bench th,table.bench td{padding:13px 14px;text-align:center;border-bottom:1px solid #eef3ef}
   table.bench thead th{background:#f4faf5;font-size:14px}
   table.bench .lbl{text-align:left;font-weight:700}
@@ -68,173 +123,249 @@
   .plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
   .plan{border:1.5px solid var(--line);border-radius:16px;padding:26px 22px;background:#fff;display:flex;flex-direction:column}
   .plan.feat{border-color:var(--g);box-shadow:0 8px 28px rgba(31,122,61,.14);position:relative}
-  .plan.feat::before{content:"사전판매 50% 할인";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
        background:var(--g);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
-  .plan h3{margin:0 0 4px;font-size:18px}
-  .plan .price{font-size:30px;font-weight:800;margin:8px 0 2px}
+  .plan h3{margin:0 0 2px;font-size:18px}
+  .plan .for{font-size:13.5px;color:var(--mut);margin:0 0 6px}
+  .plan .price{font-size:30px;font-weight:800;margin:6px 0 2px}
   .plan .price small{font-size:15px;color:var(--mut);font-weight:600}
-  .plan .was{color:var(--mut);text-decoration:line-through;font-size:15px}
+  .plan .was{color:var(--mut);font-size:14px}
   .plan ul{margin:14px 0 20px;padding-left:18px;flex:1} .plan li{margin:7px 0;font-size:14.5px;color:#3a463e}
-  .plan .btn{width:100%;text-align:center}
+  .plan .btn{width:100%}
+  .price-note{max-width:720px;margin:18px auto 0;text-align:center;font-size:13.5px;color:var(--mut)}
 
-  /* target */
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
-  .chips span{background:var(--g-light);color:var(--g-dark);padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px}
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{border:1.5px solid var(--line);border-radius:12px;background:#fff;margin:0 0 10px}
+  .faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:700;position:relative;min-height:48px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--g)}
+  .faq details[open] summary::after{content:"−"}
+  .faq .a{padding:0 18px 16px;color:#3a463e;font-size:15px}
+  .faq .a p{margin:0 0 8px}
 
   /* presale form */
   .presale{background:var(--g-light);border:0}
-  .form{max-width:520px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:28px}
-  .form label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
-  .form input,.form select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px}
+  .form{max-width:540px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:28px}
+  .form label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+  .form .opt{font-weight:500;color:var(--mut)}
+  .form input[type=email],.form input[type=text],.form select{width:100%;min-height:48px;padding:12px 14px;
+       border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+  .form .agree{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13.5px;color:#3a463e;margin-top:18px}
+  .form .agree input{width:20px;height:20px;margin-top:2px;flex:none}
+  .form .privacy{font-size:12.5px;color:var(--mut);background:#f6f8f6;border-radius:8px;padding:10px 12px;margin-top:8px}
   .form .btn{width:100%;margin-top:18px}
-  footer{padding:34px 0;text-align:center;color:var(--mut);font-size:14px}
+  .form .status{margin-top:12px;font-size:14px;font-weight:600}
+  .form .status.ok{color:var(--ok)} .form .status.err{color:var(--warn)}
+  .alt-contact{text-align:center;margin-top:18px;font-size:14.5px;color:var(--mut)}
+
+  footer{padding:34px 0 40px;text-align:center;color:var(--mut);font-size:14px}
+  footer .biz{margin:12px auto 0;max-width:640px}
+
+  /* 모바일 하단 고정 CTA */
+  .sticky-cta{display:none}
 
   @media (max-width:760px){
-    .hero h1{font-size:30px}.hero p.sub{font-size:17px}
-    .flow{grid-template-columns:1fr;gap:8px}.flow .arrow{transform:rotate(90deg)}
-    .cols,.plans{grid-template-columns:1fr}
+    .wrap{padding:0 16px}
+    .hero .wrap{padding:40px 16px 36px}
+    .hero h1{font-size:28px}.hero p.sub{font-size:16.5px}
+    .hero h1 br{display:none}
+    .cta-row .btn{flex:1 1 100%}
+    section{padding:44px 0}
+    section h2{font-size:23px}
+    section .lead{font-size:15.5px;margin-bottom:24px}
+    .pains,.previews,.cases,.cols,.plans{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr;gap:8px}.flow .arrow{transform:rotate(90deg);font-size:22px}
+    .plan.feat{order:-1;margin-top:8px}
+    .form{padding:20px}
+    .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;
+       padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);
+       border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+    .sticky-cta .btn{flex:1;min-height:46px;font-size:15px;padding:10px 12px}
+    .sticky-cta.hide{display:none}
+    body{padding-bottom:76px}
   }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
-<body>
+<body data-hero="a">
 
+<!-- 히어로 문구 미리보기: ?v=a 또는 ?v=b. 측정이나 추적은 연결하지 않음. -->
 <header class="hero">
   <div class="wrap">
-    <span class="tag">정부지원사업 문서 자동화 · 사전판매</span>
-    <h1>제출해도 <span class="hl">안 깨지는</span> 정부지원사업 문서,<br>발견부터 제출까지 한 곳에서.</h1>
-    <p class="sub">관심 공고를 맞춤으로 찾아주고, <b>품질이 검증된 한글(HWPX) 제출본</b>으로 만들고,
-       제출 직전 자동 점검까지. 컨설턴트·대행사를 위한 닫힌 흐름.</p>
-    <div class="cta-row">
-      <a class="btn" href="#presale">사전판매 신청 →</a>
-      <a class="btn ghost" href="#proof">품질 벤치마크 보기</a>
-      <span class="cta-note">선착순 사전등록 · 정식 출시 전 50% 할인</span>
+    <span class="tag">정부지원사업 문서 정리 · 출시 준비 중</span>
+
+    <!-- A안: 문제(양식 깨짐) → 결과 -->
+    <div data-variant="a">
+      <h1>내용은 다 썼는데,<br><span class="hl">한글 양식에서 또 깨지셨나요?</span></h1>
+      <p class="sub">사업계획서·지원사업 신청서를 <b>한글(HWPX) 제출본</b>으로 정리하고,
+         제출 직전에 줄바꿈·쪽 넘김·양식 깨짐을 점검하는 서비스를 준비 중입니다.
+         서식 맞추느라 마감 전날 밤을 새우지 않도록.</p>
     </div>
+
+    <!-- B안: 시간/역할 분담 → 시즌 -->
+    <div data-variant="b">
+      <h1>사업계획서는 <span class="hl">내용에만</span> 집중하세요.<br>양식 맞추기와 제출 점검은 맡기세요.</h1>
+      <p class="sub">소상공인·스타트업·협동조합이 지원사업 신청서를 쓸 때 가장 시간이 새는 곳은
+         글이 아니라 <b>서식</b>입니다.
+         초안을 한글 제출본으로 정리하고 제출 전 점검까지 한 번에.</p>
+    </div>
+
+    <ul class="who" aria-label="이런 분을 위해 만들었습니다">
+      <li>소상공인</li><li>예비·초기 스타트업</li><li>협동조합·사회적경제 조직</li><li>지원사업 컨설턴트</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn" href="#presale" data-cta="hero-primary">출시 준비 현황 →</a>
+      <a class="btn ghost" href="#preview" data-cta="hero-secondary">결과물 미리보기</a>
+    </div>
+    <p class="cta-note">현재 접수와 결제는 열려 있지 않습니다.</p>
   </div>
 </header>
 
-<section>
+<section aria-labelledby="pain-h">
   <div class="wrap">
-    <h2>발견 → 작성 → 제출, 끊김 없이</h2>
-    <p class="lead">대부분의 도구는 절반만 합니다 — 공고만 찾아주거나, 글만 써주거나.
-       우리는 <b>찾고 · 품질로 만들고 · 점검</b>까지 한 흐름으로 잇습니다.</p>
-    <div class="flow">
-      <div class="step"><div class="ic">🛰️</div><h3>1. 맞춤 발견</h3><p>업종·자격 기반으로 관심 공고를 선별·알림(공고레이더)</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="ic">📝</div><h3>2. 품질 작성</h3><p>평가항목에 맞춘 초안 → 한글 조판 품질 엔진으로 제출본</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="ic">✅</div><h3>3. 제출 진단</h3><p>금칙·줄바꿈·페이지 자동 점검 리포트 후 HWPX·PDF</p></div>
+    <h2 id="pain-h">신청서 쓰다 보면 이런 순간이 옵니다</h2>
+    <p class="lead">내용보다 형식 때문에 시간을 더 쓰고 있다면, 그 부분을 줄이는 게 이 서비스의 일입니다.</p>
+    <div class="pains">
+      <div class="pain"><h3>복사해 붙였더니 줄이 엉망</h3><p>워드·노션·AI 초안을 한글 양식에 옮기면 단어가 줄 끝에서 글자 단위로 갈라지고 표가 밀립니다.</p></div>
+      <div class="pain"><h3>분량 제한, 넘었는지 모름</h3><p>“○쪽 이내” 조건을 지켰는지 제출 직전까지 눈으로 넘겨 보며 확인합니다.</p></div>
+      <div class="pain"><h3>공고는 많은데 내 것은?</h3><p>업종·업력·지역 조건이 맞는 공고를 매번 여러 사이트에서 따로 찾습니다.</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<section aria-labelledby="flow-h">
   <div class="wrap">
-    <h2>왜 ‘완성도’인가</h2>
-    <p class="lead">유사 서비스는 많습니다. 그런데 거의 전부가 ‘초안’에서 멈추고,
-       품질은 ‘자가측정’으로만 말합니다.</p>
+    <h2 id="flow-h">찾고 → 정리하고 → 점검하기</h2>
+    <p class="lead">공고 찾기부터 제출본 정리와 제출 전 점검까지, 준비 중인 작업 흐름입니다.</p>
+    <div class="flow">
+      <div class="step"><div class="ic" aria-hidden="true">🛰️</div><h3>1. 맞춤 공고 찾기</h3><p>업종·자격 조건에 맞는 공고를 골라 알림</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><div class="ic" aria-hidden="true">📝</div><h3>2. 제출본 정리</h3><p>평가항목에 맞춘 초안을 한글 조판 규칙에 맞춰 HWPX로</p></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><div class="ic" aria-hidden="true">✅</div><h3>3. 제출 전 점검</h3><p>줄바꿈·쪽수·금칙 점검 리포트를 확인한 뒤 HWPX·PDF로 저장</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preview" aria-labelledby="preview-h">
+  <div class="wrap">
+    <h2 id="preview-h">결과물 미리보기</h2>
+    <p class="lead">아래는 준비 중인 결과물의 예시입니다. 실제 서비스 화면이나 측정 결과가 아닙니다.</p>
+    <div class="previews">
+      <div class="pv"><div class="frame">문단과 표 · HWPX</div><div class="body"><h3>제출용 문서</h3><p>지원사업 양식에 옮긴 본문과 표를 확인합니다.</p></div></div>
+      <div class="pv"><div class="frame">쪽수 · 줄바꿈 · 한글 금칙</div><div class="body"><h3>제출 전 점검표</h3><p>문제가 있는 항목과 손볼 위치를 따로 확인합니다.</p></div></div>
+      <div class="pv"><div class="frame">HWPX · PDF</div><div class="body"><h3>제출본과 확인용 파일</h3><p>제출할 문서와 읽기용 파일을 구분하는 구상입니다. 샘플 파일은 아직 공개하지 않았습니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h">‘초안’에서 멈추지 않습니다</h2>
+    <p class="lead">글을 써 주는 도구는 많습니다. 제출 양식에 맞게 끝까지 정리하는 부분이 비어 있습니다.</p>
     <div class="cols">
       <div class="card bad">
-        <h3>기존 도구</h3>
+        <h3>흔히 겪는 문제</h3>
         <ul>
-          <li>AI가 초안은 써주지만 <b>제출 양식에서 줄이 깨짐</b></li>
+          <li>AI 초안을 붙여 넣으면 <b>제출 양식에서 줄이 깨짐</b></li>
           <li>한글 단어가 줄 끝에서 글자 단위로 갈라짐</li>
-          <li>“완벽 대응·100% 보존” — <b>검증 없는 마케팅</b></li>
           <li>공고는 따로 찾고, 점검은 사람이 눈으로</li>
         </ul>
       </div>
       <div class="card good">
-        <h3>우리 방식</h3>
+        <h3>이 서비스의 방식</h3>
         <ul>
-          <li><b>측정된 품질</b> — 객관·재현 가능한 벤치마크 공개</li>
-          <li>한국어 조판 규칙(keep-all·금칙·위도우) 자동 적용</li>
-          <li>제출 직전 <b>결정론적 품질 게이트</b> 통과분만 출력</li>
-          <li>발견·작성·점검을 <b>한 흐름</b>으로</li>
+          <li>한국어 조판 규칙(어절 단위 줄바꿈·금칙·외톨이 줄) 자동 적용</li>
+          <li>제출 직전 <b>정해진 규칙으로 점검</b>하고 통과한 결과만 출력</li>
+          <li>공고 찾기·정리·점검을 <b>한 흐름</b>으로</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="proof" id="proof">
+<section id="pricing" aria-labelledby="pricing-h">
   <div class="wrap">
-    <h2>‘말’이 아니라 ‘수치’로</h2>
-    <p class="lead">같은 문서를 품질 엔진 없이/있게 변환해 결함을 셉니다.
-       시장 최초의 재현 가능한 한국어 조판 벤치마크.</p>
-    <table class="bench">
-      <thead><tr><th class="lbl">변환 방식</th><th>한글 단어 깨짐</th><th>keep-all 조판</th></tr></thead>
-      <tbody>
-        <tr><td class="lbl">순정 변환</td><td class="red">10건</td><td class="red">✗</td></tr>
-        <tr><td class="lbl">kordoc <small>(실제 경쟁 도구·실측)</small></td><td class="red">3건</td><td class="red">✗</td></tr>
-        <tr><td class="lbl">우리 품질 엔진</td><td class="grn">0건</td><td class="grn">✓</td></tr>
-      </tbody>
-    </table>
-    <p class="fine">각 도구를 <b>직접 렌더해 실측</b>(kordoc v3.5.4 포함). 건수는 샘플 문서별이라 다르지만,
-       핵심은 <b>한국어 조판(keep-all)의 유무</b> — 경쟁 도구는 단어를 줄 끝에서 글자 단위로 깨뜨립니다.
-       누구나 <code>bench/run.mjs</code>로 재현 가능.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>요금제</h2>
-    <p class="lead">정식 출시 전 <b>사전판매가</b>로 먼저 쓰세요. 사용량 기반, 부담 없이 시작.</p>
+    <h2 id="pricing-h">이용 방식</h2>
+    <p class="lead">개인 체험, 반복 작업, 팀 사용을 위한 이용 방식을 준비 중입니다. 가격과 제공 범위는 아직 확정되지 않았습니다.</p>
     <div class="plans">
-      <div class="plan">
-        <h3>Free</h3>
-        <div class="price">₩0</div>
-        <ul><li>월 3건 변환</li><li>품질 점검 리포트</li><li>워터마크 포함</li></ul>
-        <a class="btn ghost" href="#presale">무료로 시작</a>
-      </div>
-      <div class="plan feat">
-        <h3>Pro</h3>
-        <div class="was">₩58,000/월</div>
-        <div class="price">₩29,000<small>/월</small></div>
-        <ul><li>무제한 변환 + HWPX 제출본</li><li>공고 맞춤 발견·알림</li><li>제출 직전 품질 게이트</li><li>워터마크 제거</li></ul>
-        <a class="btn" href="#presale">사전판매 신청</a>
-      </div>
-      <div class="plan">
-        <h3>Team</h3>
-        <div class="price">문의<small> · 좌석제</small></div>
-        <ul><li>다중 클라이언트 관리</li><li>협업·검토 워크플로</li><li>문서 라이브러리·버전</li></ul>
-        <a class="btn ghost" href="#presale">상담 신청</a>
-      </div>
+      <div class="plan"><h3>Free</h3><p class="for">처음 한글 제출본 정리와 점검을 써 보는 분</p></div>
+      <div class="plan feat"><h3>Pro</h3><p class="for">여러 지원사업의 신청서를 반복해서 준비하는 분</p></div>
+      <div class="plan"><h3>Team</h3><p class="for">여러 문서를 함께 검토하는 조직과 지원기관</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="faq" aria-labelledby="faq-h">
   <div class="wrap">
-    <h2>이런 분께 맞습니다</h2>
-    <p class="lead">정부지원사업·R&amp;D·정책자금 제출 문서를 반복적으로 만드는 분.</p>
-    <div class="chips">
-      <span>정부지원사업 컨설턴트</span><span>창업·R&amp;D 대행사</span>
-      <span>조경·치유산업</span><span>스마트팜·농업</span><span>제조·공공조달</span><span>예비·초기 창업자</span>
+    <h2 id="faq-h">자주 묻는 질문</h2>
+    <p class="lead">서비스를 준비하면서 자주 받는 질문입니다.</p>
+    <div class="faq">
+      <details>
+        <summary>지금 신청하거나 결제할 수 있나요?</summary>
+        <div class="a"><p>아니요. 현재는 서비스 소개만 공개했으며 신청·결제 정보를 받지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>AI가 사업계획서를 대신 써 주나요?</summary>
+        <div class="a"><p>이 서비스의 중심은 <b>이미 쓴 내용</b>을 제출 양식에 맞게 정리하고 점검하는 일입니다. 초안 작성 보조가 있더라도 사업 내용과 수치는 신청자가 직접 확인하고 책임져야 합니다. 일부 공고는 AI 활용이나 대리 작성에 관한 유의사항을 두고 있으니 해당 공고문을 꼭 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>쓰면 지원사업에 선정되나요?</summary>
+        <div class="a"><p>아니요. 선정 여부는 사업 내용과 평가에 달려 있으며, 이 서비스는 선정을 보장하지 않습니다. 서식 문제로 감점되거나 시간을 낭비하는 일을 줄이는 것이 목표입니다.</p></div>
+      </details>
+      <details>
+        <summary>어떤 공고 양식에 쓸 수 있나요? 한글 프로그램이 꼭 있어야 하나요?</summary>
+        <div class="a"><p>HWPX와 PDF를 중심으로 준비 중입니다. 지원 공고 양식과 사용 환경은 확정되면 공개하겠습니다.</p></div>
+      </details>
+      <details>
+        <summary>협동조합이나 소상공인도 쓸 수 있나요?</summary>
+        <div class="a"><p>네. 협동조합 지원사업, 소상공인 지원사업, 창업 지원사업처럼 사업계획서·신청서를 한글 양식으로 제출하는 경우라면 업종과 관계없이 쓸 수 있도록 만들고 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>올린 사업계획서는 안전하게 다뤄지나요?</summary>
+        <div class="a"><p>이 페이지에서는 문서나 개인정보를 받지 않습니다. 서비스의 보관·삭제 기준은 접수를 열기 전에 안내하겠습니다.</p></div>
+      </details>
+      <details>
+        <summary>환불이나 해지는 어떻게 하나요?</summary>
+        <div class="a"><p>현재 결제를 받지 않습니다. 이용과 해지 조건은 유료 서비스가 열리기 전에 안내하겠습니다.</p></div>
+      </details>
     </div>
   </div>
 </section>
 
-<section class="presale" id="presale">
+<section class="presale" id="presale" aria-labelledby="presale-h">
   <div class="wrap">
-    <h2>사전판매 신청</h2>
-    <p class="lead">선착순으로 사전등록하면 정식가 대비 50% 할인 + 우선 초대를 드립니다.</p>
-    <form class="form" action="#" method="post" onsubmit="alert('데모 폼입니다. 실제 결제·수집 연동은 출시 시 연결됩니다.');return false;">
-      <label for="email">이메일</label>
-      <input id="email" type="email" placeholder="you@example.com" required>
-      <label for="org">소속 / 업종</label>
-      <input id="org" type="text" placeholder="예) 그린셀(주) · 조경·치유">
-      <label for="plan">관심 요금제</label>
-      <select id="plan"><option>Pro (사전판매 ₩29,000/월)</option><option>Team (좌석제)</option><option>Free 먼저 체험</option></select>
-      <button class="btn" type="submit">사전등록하고 50% 할인 받기</button>
-    </form>
+    <h2 id="presale-h">접수 준비 중</h2>
+    <p class="lead">아직 신청을 받지 않습니다. 이 페이지에 이메일, 사업계획서 또는 결제 정보를 입력할 필요가 없습니다.</p>
+    <a class="btn ghost" href="#faq">자주 묻는 질문 보기</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    제출해도 안 깨지는 정부지원사업 문서 · 발견부터 제출까지<br>
-    © 2026 kr-doc-publisher · 사전판매 페이지(데모)
+    지원사업 신청서, 한글 양식에서 안 깨지게 · kr-doc-publisher<br>
+    © 2026 kr-doc-publisher · 서비스 소개
   </div>
 </footer>
 
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn ghost" href="#faq">자주 묻는 질문</a>
+  <a class="btn" href="#presale" data-cta="sticky">출시 준비 현황</a>
+</div>
+
+<script>
+(function(){
+  var variant = new URLSearchParams(location.search).get('v');
+  document.body.setAttribute('data-hero', variant === 'b' ? 'b' : 'a');
+  var sticky = document.getElementById('sticky-cta');
+  var status = document.getElementById('presale');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){ sticky.classList.toggle('hide', entry.isIntersecting); });
+    }, {threshold: 0.15}).observe(status);
+  }
+})();
+</script>
 </body>
 </html>
