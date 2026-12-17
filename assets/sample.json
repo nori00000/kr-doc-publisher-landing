@@ -1,0 +1,88 @@
+{
+  "synthetic": true,
+  "ready": false,
+  "asOf": "2026-12-17",
+  "organization": {
+    "name": "가상 알파 주식회사"
+  },
+  "announcement": {
+    "title": "가상 지역기업 지원사업",
+    "agency": "가상 지원기관",
+    "deadline": "2026-12-31"
+  },
+  "counts": {
+    "reusable": 1,
+    "missing": 2,
+    "expired": 1,
+    "manual": 2
+  },
+  "documents": [
+    {
+      "id": "application",
+      "name": "참여 신청서",
+      "required": true,
+      "status": "manual",
+      "statusLabel": "수동 확인",
+      "reasons": [
+        "렌더 미확인: 동일 법인·공고·산출물에 대한 사람 검수 기록 필요"
+      ]
+    },
+    {
+      "id": "registration",
+      "name": "사업자등록 증빙",
+      "required": true,
+      "status": "reusable",
+      "statusLabel": "재사용 가능",
+      "reasons": [
+        "파일 존재 및 SHA256 일치",
+        "평가일 유효: 발급 2026-11-01, 만료 없음(명시)"
+      ]
+    },
+    {
+      "id": "tax",
+      "name": "납세 증빙",
+      "required": true,
+      "status": "expired",
+      "statusLabel": "만료",
+      "reasons": [
+        "파일 존재 및 SHA256 일치",
+        "평가일 기준 유효기간/발급 후 허용 기간 초과"
+      ]
+    },
+    {
+      "id": "qualification",
+      "name": "기업 자격 증빙",
+      "required": true,
+      "status": "missing",
+      "statusLabel": "누락",
+      "reasons": [
+        "선택 법인 전용 인덱스에 해당 증빙 없음; 다른 법인 자료는 검색·재사용하지 않음"
+      ]
+    },
+    {
+      "id": "consent",
+      "name": "대표자 서명·동의 확인",
+      "required": true,
+      "status": "manual",
+      "statusLabel": "수동 확인",
+      "reasons": [
+        "서명/동의/자격 등 사람이 직접 확인해야 하는 요구 사항"
+      ]
+    },
+    {
+      "id": "brochure",
+      "name": "회사 소개 자료",
+      "required": false,
+      "status": "missing",
+      "statusLabel": "누락",
+      "reasons": [
+        "선택 법인 전용 인덱스에 해당 증빙 없음; 다른 법인 자료는 검색·재사용하지 않음"
+      ]
+    }
+  ],
+  "limitations": [
+    "실제 지원·정부 접수를 수행하지 않습니다.",
+    "HWPX 원형 보존과 실제 한컴 렌더는 미검증입니다.",
+    "보기용 PDF는 HTML 본문의 텍스트를 재배치한 대체 결과입니다."
+  ]
+}
